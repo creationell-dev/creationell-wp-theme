@@ -21,7 +21,7 @@ Move the theme settings and the module states of a site as one JSON file: to bac
 
    Sensitive settings are left out and named in the header of the file.
 2. Copy the file to the target site, again outside its web root.
-3. Preview the import and read every row: Changes, Skipped or Rejected with the reason, and warnings such as another Bootstrap line or a newer theme.
+3. Preview the import and read every row: Changes, Skipped or Rejected with the reason, and warnings such as another Bootstrap line or a newer theme. The table cuts a value longer than 2,048 bytes and ends it with `...`; the complete rows come with `--dry-run --format=json` (`rows[].current` and `rows[].incoming`).
 
    ```bash
    wp creationell-theme settings import /tmp/settings.json --dry-run --user=<login>

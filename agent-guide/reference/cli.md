@@ -4,7 +4,7 @@
 
 Every command of the theme below `wp creationell-theme`. **writes** marks a command that changes the site: settings, modules, files, the compiled stylesheet, backups or the log. On a site that is not local, ask the human before you run it; the rule is in [AGENTS.md](../../AGENTS.md). Commands that are not on the checked list of reading commands count as writing.
 
-Global WP-CLI parameters such as `--user=<login>` work with every command; commands that check a capability need it.
+Global WP-CLI parameters such as `--user=<login>` work with every command; commands that check a capability need it. WP-CLI 3 cuts a value longer than 2,048 bytes (fewer characters in text with umlauts, at times inside a character) in the formats `table` and `csv` and ends it with `...`; read complete values with `--format=json`.
 
 | Command | Reads or writes |
 |---|---|
@@ -69,7 +69,7 @@ wp creationell-theme child check wp-content/themes/creationell-wp-child-theme --
 
 Lists, adds from presets and deletes the services of the cookie dialog.
 
-Every subcommand, "list" and "presets" included, needs `--user=<login>` of a user with the capability creationell_wp_theme_manage_consent; without it the command stops with exit code 1. Changes go through Consent_Services_Store (channel "cli"). Deleting asks for confirmation unless --yes is given.
+Every subcommand, "list" and "presets" included, needs the global parameter `--user=<login>` of a user with the capability creationell_wp_theme_manage_consent (not an option of the subcommands: WP-CLI 3 warns about a synopsis that names a global parameter, on every call of wp); without it the command stops with exit code 1. Changes go through Consent_Services_Store (channel "cli"). Deleting asks for confirmation unless --yes is given.
 
 ### wp creationell-theme consent services add-preset
 
@@ -77,14 +77,15 @@ Every subcommand, "list" and "presets" included, needs `--user=<login>` of a use
 
 Adds a service from a preset of the catalog.
 
+Needs the global parameter --user of a user with the capability creationell_wp_theme_manage_consent.
+
 ```bash
-wp creationell-theme consent services add-preset <preset> [--user=<login>]
+wp creationell-theme consent services add-preset <preset>
 ```
 
 Options:
 
 - `<preset>`: ID of the preset, see "presets".
-- `[--user=<login>]`: User with the capability creationell_wp_theme_manage_consent.
 
 Examples:
 
@@ -98,15 +99,16 @@ wp creationell-theme consent services add-preset matomo --user=admin
 
 Deletes a service with its texts; the category texts stay.
 
+Needs the global parameter --user of a user with the capability creationell_wp_theme_manage_consent.
+
 ```bash
-wp creationell-theme consent services delete <id> [--yes] [--user=<login>]
+wp creationell-theme consent services delete <id> [--yes]
 ```
 
 Options:
 
 - `<id>`: ID of the service, see "list".
 - `[--yes]`: Do not ask for confirmation.
-- `[--user=<login>]`: User with the capability creationell_wp_theme_manage_consent.
 
 `--yes` skips the confirmation; on a site that is not local only with the human's consent.
 
@@ -122,15 +124,16 @@ wp creationell-theme consent services delete matomo --yes --user=admin
 
 Lists the stored services.
 
+Needs the global parameter --user of a user with the capability creationell_wp_theme_manage_consent.
+
 ```bash
-wp creationell-theme consent services list [--lang=<code>] [--format=<format>] [--user=<login>]
+wp creationell-theme consent services list [--lang=<code>] [--format=<format>]
 ```
 
 Options:
 
 - `[--lang=<code>]`: Language of the purpose texts; default: the default language.
 - `[--format=<format>]`: Output format: table, json, csv, yaml or count. Default: table.
-- `[--user=<login>]`: User with the capability creationell_wp_theme_manage_consent.
 
 Examples:
 
@@ -144,14 +147,15 @@ wp creationell-theme consent services list --user=admin --lang=en --format=json
 
 Lists the presets of the catalog and whether they are applied.
 
+Needs the global parameter --user of a user with the capability creationell_wp_theme_manage_consent.
+
 ```bash
-wp creationell-theme consent services presets [--format=<format>] [--user=<login>]
+wp creationell-theme consent services presets [--format=<format>]
 ```
 
 Options:
 
 - `[--format=<format>]`: Output format: table, json, csv, yaml or count. Default: table.
-- `[--user=<login>]`: User with the capability creationell_wp_theme_manage_consent.
 
 Examples:
 
@@ -220,6 +224,8 @@ Built-in sections: "theme" (slug, version, requirements, update manifest URL) an
 **Reads only.**
 
 Reports the state of the theme.
+
+The table shows each value as text. WP-CLI 3 cuts a value longer than 2,048 bytes, such as the settings values, and ends it with "..."; the format json shows complete values.
 
 ```bash
 wp creationell-theme doctor [--format=<format>]

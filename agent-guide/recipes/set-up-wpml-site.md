@@ -22,7 +22,7 @@ Run the site in several languages with WPML: the theme then shows its own langua
 
 ## Check
 
-- `wp plugin is-active sitepress-multilingual-cms` ends with exit code 0.
+- `wp plugin is-active sitepress-multilingual-cms --context=cli` ends with exit code 0.
 - `wp creationell-theme wpml status --format=json` shows `active` as `true`.
 - `wp creationell-theme wpml status --strict` ends with exit code 0: no finding of the level warning. Both together prove the setup; without WPML, `--strict` alone also ends with 0.
 - `wp creationell-theme doctor` shows the same state in its section `wpml`.

@@ -311,8 +311,7 @@ final class Consent_Services_Page {
 		if ( 'edit' === ( $query['view'] ?? '' ) ) {
 			$error = $query['error'] ?? '';
 			return in_array( $error, self::ERRORS, true )
-				/* translators: %s: error message. */
-				? sprintf( __( 'Error: %s', 'creationell-wp-theme' ), self::error_heading( $error ) ) . ' &lsaquo; ' . $admin_title
+				? /* translators: %s: error message. */ sprintf( __( 'Error: %s', 'creationell-wp-theme' ), self::error_heading( $error ) ) . ' &lsaquo; ' . $admin_title
 				: $admin_title;
 		}
 		$result = self::result_message( $query );
@@ -1116,14 +1115,13 @@ final class Consent_Services_Page {
 		if ( ! in_array( $result, self::RESULTS, true ) ) {
 			return null;
 		}
-		$id      = $query['service'] ?? '';
-		$service = '' === $id ? null : self::service( $id );
-		$name    = null === $service ? $id : $service['name'];
-		$key     = $query['key'] ?? '';
-		$known   = in_array( $key, Consent_Categories::all(), true );
-		$texts   = $known
-			/* translators: %s: title of the category. */
-			? sprintf( __( 'Error: the category texts were not saved; check the texts of %s.', 'creationell-wp-theme' ), self::caption( $key ) )
+		$id       = $query['service'] ?? '';
+		$service  = '' === $id ? null : self::service( $id );
+		$name     = null === $service ? $id : $service['name'];
+		$key      = $query['key'] ?? '';
+		$known    = in_array( $key, Consent_Categories::all(), true );
+		$texts    = $known
+			? /* translators: %s: title of the category. */ sprintf( __( 'Error: the category texts were not saved; check the texts of %s.', 'creationell-wp-theme' ), self::caption( $key ) )
 			: __( 'Error: the category texts were not saved; check the marked fields.', 'creationell-wp-theme' );
 		$messages = array(
 			/* translators: %s: name of the service. */
@@ -1227,8 +1225,7 @@ final class Consent_Services_Page {
 					esc_html( $cookie['name'] ),
 					esc_html(
 						isset( $replaced[ $cookie['name'] ] )
-							/* translators: %s: name of the service whose cookie replaces the one of the child theme. */
-							? sprintf( __( 'Child theme – replaced by %s', 'creationell-wp-theme' ), $replaced[ $cookie['name'] ] )
+							? /* translators: %s: name of the service whose cookie replaces the one of the child theme. */ sprintf( __( 'Child theme – replaced by %s', 'creationell-wp-theme' ), $replaced[ $cookie['name'] ] )
 							: __( 'Child theme – read only', 'creationell-wp-theme' )
 					)
 				);
@@ -1320,8 +1317,7 @@ final class Consent_Services_Page {
 				esc_attr( $id ),
 				esc_html(
 					in_array( $id, $applied, true )
-						/* translators: %s: name of the preset. */
-						? sprintf( __( '%s (already applied)', 'creationell-wp-theme' ), $name )
+						? /* translators: %s: name of the preset. */ sprintf( __( '%s (already applied)', 'creationell-wp-theme' ), $name )
 						: $name
 				)
 			);
@@ -1413,8 +1409,7 @@ final class Consent_Services_Page {
 		echo '<div class="wrap">' . "\n";
 		printf(
 			'<h1>%s</h1>' . "\n",
-			/* translators: %s: name of the service. */
-			esc_html( $new ? __( 'Add service', 'creationell-wp-theme' ) : sprintf( __( 'Edit service: %s', 'creationell-wp-theme' ), self::string( $stored['name'] ?? null ) ) )
+			esc_html( $new ? __( 'Add service', 'creationell-wp-theme' ) : /* translators: %s: name of the service. */ sprintf( __( 'Edit service: %s', 'creationell-wp-theme' ), self::string( $stored['name'] ?? null ) ) )
 		);
 		if ( ! $active || ( $new && ! $primary ) ) {
 			printf(
@@ -1858,8 +1853,7 @@ final class Consent_Services_Page {
 	 */
 	private static function default_hint( string $id, string $text ): array {
 		return array(
-			/* translators: %s: text of the default language. */
-			$id . '-default' => '' === $text ? __( 'Standard language: no text.', 'creationell-wp-theme' ) : sprintf( __( 'Standard language: %s', 'creationell-wp-theme' ), $text ),
+			$id . '-default' => '' === $text ? __( 'Standard language: no text.', 'creationell-wp-theme' ) : /* translators: %s: text of the default language. */ sprintf( __( 'Standard language: %s', 'creationell-wp-theme' ), $text ),
 		);
 	}
 

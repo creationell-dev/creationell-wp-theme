@@ -7,7 +7,7 @@
     <paths>
         <output>docs/api</output>
     </paths>
-    <version number="0.7.1">
+    <version number="0.7.2">
         <api>
             <source dsn=".">
                 <path>functions.php</path>

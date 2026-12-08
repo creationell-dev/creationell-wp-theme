@@ -106,7 +106,6 @@ final class Css_Command {
 
 		if ( 'failed' === $state['status'] ) {
 			WP_CLI::error( sprintf( 'The stylesheet could not be built; the previous one stays active. Error: %s', (string) $state['error'] ) );
-			return;
 		}
 		if ( 'package' === $state['status'] ) {
 			WP_CLI::success( 'Every design setting is at its default; the package stylesheet applies.' );
@@ -162,7 +161,6 @@ final class Css_Command {
 		$format = $assoc_args['format'] ?? 'table';
 		if ( ! is_string( $format ) || ! in_array( $format, self::FORMATS, true ) ) {
 			WP_CLI::error( sprintf( 'Unknown format; use one of: %s.', implode( ', ', self::FORMATS ) ) );
-			return;
 		}
 		$status = self::collect();
 		if ( 'json' === $format ) {

@@ -25,7 +25,7 @@ Put the translatable texts of one language of a settings file into another langu
    wp creationell-theme settings import /tmp/texts-en.json --map-lang=en:fa --dry-run --user=<login>
    ```
 
-3. Read the preview. Mapped rows say "From language en of the file."; rows of the file's own texts in the target language are skipped as `language_replaced`, because the mapping wins.
+3. Read the preview (complete values with `--dry-run --format=json`; the table cuts a value longer than 2,048 bytes). Mapped rows say "From language en of the file."; rows of the file's own texts in the target language are skipped as `language_replaced`, because the mapping wins.
 4. Import after the preview, on a site that is not local only after the human agreed:
 
    ```bash

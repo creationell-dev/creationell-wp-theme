@@ -24,8 +24,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Lists, adds from presets and deletes the services of the cookie dialog.
  *
- * Every subcommand, "list" and "presets" included, needs --user=<login> of a
- * user with the capability creationell_wp_theme_manage_consent; without it the
+ * Every subcommand, "list" and "presets" included, needs the global parameter
+ * --user=<login> of a user with the capability creationell_wp_theme_manage_consent
+ * (not an option of the subcommands: WP-CLI 3 warns about a synopsis that names a
+ * global parameter, on every call of wp); without it the
  * command stops with exit code 1. Changes go through Consent_Services_Store
  * (channel "cli"). Deleting asks for confirmation unless --yes is given.
  *
@@ -87,6 +89,9 @@ final class Consent_Command {
 	/**
 	 * Lists the stored services.
 	 *
+	 * Needs the global parameter --user of a user with the capability
+	 * creationell_wp_theme_manage_consent.
+	 *
 	 * ## OPTIONS
 	 *
 	 * [--lang=<code>]
@@ -94,9 +99,6 @@ final class Consent_Command {
 	 *
 	 * [--format=<format>]
 	 * : Output format: table, json, csv, yaml or count. Default: table.
-	 *
-	 * [--user=<login>]
-	 * : User with the capability creationell_wp_theme_manage_consent.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -115,9 +117,6 @@ final class Consent_Command {
 		}
 		$format = self::format( $assoc_args );
 		$lang   = self::lang( $assoc_args );
-		if ( null === $format ) {
-			return;
-		}
 		$store  = Consent_Services_Store::read();
 		$stored = array();
 		foreach ( $store['services'] as $service ) {
@@ -146,13 +145,13 @@ final class Consent_Command {
 	/**
 	 * Lists the presets of the catalog and whether they are applied.
 	 *
+	 * Needs the global parameter --user of a user with the capability
+	 * creationell_wp_theme_manage_consent.
+	 *
 	 * ## OPTIONS
 	 *
 	 * [--format=<format>]
 	 * : Output format: table, json, csv, yaml or count. Default: table.
-	 *
-	 * [--user=<login>]
-	 * : User with the capability creationell_wp_theme_manage_consent.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -170,9 +169,6 @@ final class Consent_Command {
 			return;
 		}
 		$format = self::format( $assoc_args );
-		if ( null === $format ) {
-			return;
-		}
 		foreach ( Consent_Service_Catalog::findings() as $finding ) {
 			WP_CLI::warning( 'Preset dropped: ' . $finding );
 		}
@@ -199,13 +195,13 @@ final class Consent_Command {
 	/**
 	 * Adds a service from a preset of the catalog.
 	 *
+	 * Needs the global parameter --user of a user with the capability
+	 * creationell_wp_theme_manage_consent.
+	 *
 	 * ## OPTIONS
 	 *
 	 * <preset>
 	 * : ID of the preset, see "presets".
-	 *
-	 * [--user=<login>]
-	 * : User with the capability creationell_wp_theme_manage_consent.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -226,7 +222,6 @@ final class Consent_Command {
 		$presets = Consent_Service_Catalog::all();
 		if ( ! isset( $presets[ $id ] ) ) {
 			WP_CLI::error( sprintf( 'Unknown preset: %s. See wp creationell-theme consent services presets.', $id ) );
-			return;
 		}
 		$result = Consent_Service_Catalog::apply( $id, self::context() );
 		if ( Set_Status::SAVED === $result->status ) {
@@ -235,13 +230,15 @@ final class Consent_Command {
 		}
 		if ( Set_Status::INVALID === $result->status && 'duplicate' === self::first_code( $result ) ) {
 			WP_CLI::error( sprintf( 'Preset %s is already applied.', $id ) );
-			return;
 		}
 		WP_CLI::error( self::refusal( $result ) );
 	}
 
 	/**
 	 * Deletes a service with its texts; the category texts stay.
+	 *
+	 * Needs the global parameter --user of a user with the capability
+	 * creationell_wp_theme_manage_consent.
 	 *
 	 * ## OPTIONS
 	 *
@@ -250,9 +247,6 @@ final class Consent_Command {
 	 *
 	 * [--yes]
 	 * : Do not ask for confirmation.
-	 *
-	 * [--user=<login>]
-	 * : User with the capability creationell_wp_theme_manage_consent.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -281,7 +275,6 @@ final class Consent_Command {
 		}
 		if ( null === $count ) {
 			WP_CLI::error( sprintf( 'Unknown service: %s. See wp creationell-theme consent services list.', $id ) );
-			return;
 		}
 		WP_CLI::confirm( sprintf( 'Delete the service %1$s with %2$d cookies?', $id, $count ), $assoc_args );
 		$store['services'] = $kept;
@@ -296,7 +289,6 @@ final class Consent_Command {
 		$result = Consent_Services_Store::save( $store, self::context() );
 		if ( Set_Status::SAVED !== $result->status ) {
 			WP_CLI::error( self::refusal( $result ) );
-			return;
 		}
 		WP_CLI::success( sprintf( 'Deleted service %1$s (%2$d cookies).', $id, $count ) );
 		WP_CLI::log( 'Visitors are asked again only after a consent revision bump.' );
@@ -314,7 +306,6 @@ final class Consent_Command {
 			return true;
 		}
 		WP_CLI::error( self::USER_ERROR );
-		return false;
 	}
 
 	/**
@@ -370,15 +361,14 @@ final class Consent_Command {
 	 * @since 1.0.0
 	 *
 	 * @param array<string, mixed> $assoc_args Associative arguments.
-	 * @return string|null Format, or null after an error.
+	 * @return string Format; WP_CLI::error() stops the command otherwise.
 	 */
-	private static function format( array $assoc_args ): ?string {
+	private static function format( array $assoc_args ): string {
 		$format = $assoc_args['format'] ?? 'table';
 		if ( is_string( $format ) && in_array( $format, self::FORMATS, true ) ) {
 			return $format;
 		}
 		WP_CLI::error( sprintf( 'Unknown format; use one of: %s.', implode( ', ', self::FORMATS ) ) );
-		return null;
 	}
 
 	/**
@@ -400,6 +390,5 @@ final class Consent_Command {
 			return $lang;
 		}
 		WP_CLI::error( sprintf( 'Unknown language %1$s; active languages: %2$s.', is_string( $lang ) ? $lang : '?', implode( ', ', $active ) ) );
-		return $language->default();
 	}
 }

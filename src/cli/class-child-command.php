@@ -102,12 +102,8 @@ final class Child_Command {
 		$format = $assoc_args['format'] ?? 'table';
 		if ( ! is_string( $format ) || ! in_array( $format, self::FORMATS, true ) ) {
 			WP_CLI::error( sprintf( 'Unknown format; use one of: %s.', implode( ', ', self::FORMATS ) ) );
-			return;
 		}
 		$dir = self::folder( $args[0] ?? '' );
-		if ( null === $dir ) {
-			return;
-		}
 
 		$findings = Child_Rules::check( $dir );
 		$count    = count( $findings );
@@ -132,14 +128,13 @@ final class Child_Command {
 	 * @since 1.0.0
 	 *
 	 * @param string $path Path argument; empty for the active child theme.
-	 * @return string|null Absolute folder, or null after an error.
+	 * @return string Absolute folder; WP_CLI::error() stops the command otherwise.
 	 */
-	private static function folder( string $path ): ?string {
+	private static function folder( string $path ): string {
 		if ( '' === $path ) {
 			$dir = Child_Theme::instance()->dir();
 			if ( null === $dir ) {
 				WP_CLI::error( 'No child theme is active. Name the folder of a child theme: wp creationell-theme child check <path>.' );
-				return null;
 			}
 			return $dir;
 		}
@@ -147,7 +142,6 @@ final class Child_Command {
 		$dir      = $absolute ? $path : getcwd() . '/' . $path;
 		if ( ! is_dir( $dir ) ) {
 			WP_CLI::error( sprintf( 'The folder %s does not exist.', $path ) );
-			return null;
 		}
 		return $dir;
 	}

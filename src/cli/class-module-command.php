@@ -181,10 +181,7 @@ final class Module_Command {
 	 */
 	public function list_( array $args, array $assoc_args ): void {
 		unset( $args );
-		$format = self::format( $assoc_args, self::LIST_FORMATS );
-		if ( null === $format ) {
-			return;
-		}
+		$format  = self::format( $assoc_args, self::LIST_FORMATS );
 		$state   = Module_State::instance();
 		$catalog = $state->catalog();
 		$items   = array();
@@ -230,19 +227,14 @@ final class Module_Command {
 	 */
 	public function status( array $args, array $assoc_args ): void {
 		$format = self::format( $assoc_args, self::STATUS_FORMATS );
-		if ( null === $format ) {
-			return;
-		}
-		$slug = $args[0] ?? '';
+		$slug   = $args[0] ?? '';
 		if ( '' === $slug ) {
 			WP_CLI::error( 'Name a module slug, e.g. header-footer.' );
-			return;
 		}
 		$state   = Module_State::instance();
 		$catalog = $state->catalog();
 		if ( ! $catalog->is_known( $slug ) ) {
 			WP_CLI::error( sprintf( 'Unknown module: %s. See wp creationell-theme module list.', $slug ) );
-			return;
 		}
 		$manifest = $catalog->manifest( $slug );
 		$status   = array(
@@ -312,13 +304,12 @@ final class Module_Command {
 	 */
 	public function enable( array $args, array $assoc_args ): void {
 		$slug = self::slug( $args );
-		if ( null === $slug || ! self::may_switch() ) {
+		if ( ! self::may_switch() ) {
 			return;
 		}
 		$target = $assoc_args['state'] ?? 'active';
 		if ( ! is_string( $target ) || ! in_array( $target, self::ENABLE_STATES, true ) ) {
 			WP_CLI::error( sprintf( 'Unknown state %s; use --state=active or --state=hidden.', is_string( $target ) ? $target : '' ) );
-			return;
 		}
 		self::switch_module( $slug, $target, false, ! empty( $assoc_args['dry-run'] ) );
 	}
@@ -362,14 +353,13 @@ final class Module_Command {
 	 */
 	public function disable( array $args, array $assoc_args ): void {
 		$slug = self::slug( $args );
-		if ( null === $slug || ! self::may_switch() ) {
+		if ( ! self::may_switch() ) {
 			return;
 		}
 		$states = Module_Switcher::instance()->state()->catalog()->states( $slug );
 		$target = $assoc_args['state'] ?? ( in_array( 'hidden', $states, true ) ? 'hidden' : 'off' );
 		if ( ! is_string( $target ) || ! in_array( $target, self::DISABLE_STATES, true ) ) {
 			WP_CLI::error( sprintf( 'Unknown state %s; use --state=hidden or --state=off.', is_string( $target ) ? $target : '' ) );
-			return;
 		}
 		self::switch_module( $slug, $target, ! empty( $assoc_args['yes'] ), ! empty( $assoc_args['dry-run'] ) );
 	}
@@ -405,16 +395,12 @@ final class Module_Command {
 	 * @return void
 	 */
 	public function scan( array $args, array $assoc_args ): void {
-		$format = self::format( $assoc_args, self::SCAN_FORMATS );
-		$slug   = null === $format ? null : self::slug( $args );
-		if ( null === $format || null === $slug ) {
-			return;
-		}
+		$format   = self::format( $assoc_args, self::SCAN_FORMATS );
+		$slug     = self::slug( $args );
 		$switcher = Module_Switcher::instance();
 		$catalog  = $switcher->state()->catalog();
 		if ( ! $catalog->is_known( $slug ) ) {
 			WP_CLI::error( sprintf( 'Unknown module: %s. See wp creationell-theme module list.', $slug ) );
-			return;
 		}
 		$manifest = $catalog->manifest( $slug );
 		$scan     = $switcher->scanner()->count_blocks( null === $manifest ? array() : $manifest->blocks );
@@ -453,26 +439,26 @@ final class Module_Command {
 		$catalog  = $state->catalog();
 		$result   = $switcher->switch( new Switch_Request( $slug, $target, 'cli', $confirmed, $dry_run ) );
 
-		switch ( $result->status ) {
-			case Switch_Result::DENIED:
-				WP_CLI::error( self::USER_ERROR );
-				return;
-			case Switch_Result::INVALID:
-				if ( ! $catalog->is_known( $slug ) ) {
-					WP_CLI::error( sprintf( 'Unknown module: %s. See wp creationell-theme module list.', $slug ) );
-				} elseif ( array() === $catalog->states( $slug ) ) {
-					WP_CLI::error( sprintf( 'Module %s cannot be switched: its manifest is invalid.', $slug ) );
-				} else {
-					WP_CLI::error( sprintf( 'Module %1$s has no state %2$s; its states: %3$s.', $slug, $target, implode( ', ', $catalog->states( $slug ) ) ) );
-				}
-				return;
-			case Switch_Result::LOCKED:
-				$by = 'constant' === $state->origin( $slug ) ? 'the constant ' . Module_State::constant_name( $slug ) : 'the child theme';
-				WP_CLI::error( sprintf( 'Module %1$s is locked to %2$s by %3$s; nothing changed.', $slug, $result->from, $by ) );
-				return;
-			case Switch_Result::UNCHANGED:
-				WP_CLI::success( sprintf( 'Module %1$s is already %2$s.', $slug, $result->from ) );
-				return;
+		// WP_CLI::error() stops the command.
+		if ( Switch_Result::DENIED === $result->status ) {
+			WP_CLI::error( self::USER_ERROR );
+		}
+		if ( Switch_Result::INVALID === $result->status ) {
+			if ( ! $catalog->is_known( $slug ) ) {
+				WP_CLI::error( sprintf( 'Unknown module: %s. See wp creationell-theme module list.', $slug ) );
+			}
+			if ( array() === $catalog->states( $slug ) ) {
+				WP_CLI::error( sprintf( 'Module %s cannot be switched: its manifest is invalid.', $slug ) );
+			}
+			WP_CLI::error( sprintf( 'Module %1$s has no state %2$s; its states: %3$s.', $slug, $target, implode( ', ', $catalog->states( $slug ) ) ) );
+		}
+		if ( Switch_Result::LOCKED === $result->status ) {
+			$by = 'constant' === $state->origin( $slug ) ? 'the constant ' . Module_State::constant_name( $slug ) : 'the child theme';
+			WP_CLI::error( sprintf( 'Module %1$s is locked to %2$s by %3$s; nothing changed.', $slug, $result->from, $by ) );
+		}
+		if ( Switch_Result::UNCHANGED === $result->status ) {
+			WP_CLI::success( sprintf( 'Module %1$s is already %2$s.', $slug, $result->from ) );
+			return;
 		}
 
 		self::print_scan( $slug, $result );
@@ -483,7 +469,6 @@ final class Module_Command {
 				return;
 			}
 			WP_CLI::error( self::CONFIRM_ERROR );
-			return;
 		}
 		if ( Switch_Result::DRY_RUN === $result->status ) {
 			WP_CLI::line( sprintf( 'Dry run: module %1$s would switch from %2$s to %3$s. Nothing changed.', $slug, $result->from, $result->to ) );
@@ -556,13 +541,12 @@ final class Module_Command {
 	 * @since 1.0.0
 	 *
 	 * @param array<int, string> $args Positional arguments.
-	 * @return string|null Slug, or null after an error.
+	 * @return string Slug; WP_CLI::error() stops the command otherwise.
 	 */
-	private static function slug( array $args ): ?string {
+	private static function slug( array $args ): string {
 		$slug = $args[0] ?? '';
 		if ( '' === $slug ) {
 			WP_CLI::error( 'Name a module slug, e.g. header-footer.' );
-			return null;
 		}
 		return $slug;
 	}
@@ -581,7 +565,6 @@ final class Module_Command {
 			return true;
 		}
 		WP_CLI::error( self::USER_ERROR );
-		return false;
 	}
 
 	/**
@@ -591,14 +574,13 @@ final class Module_Command {
 	 *
 	 * @param array<string, mixed> $assoc_args Associative arguments.
 	 * @param array<int, string>   $formats    Allowed formats.
-	 * @return string|null Format, or null after an error.
+	 * @return string Format; WP_CLI::error() stops the command otherwise.
 	 */
-	private static function format( array $assoc_args, array $formats ): ?string {
+	private static function format( array $assoc_args, array $formats ): string {
 		$format = $assoc_args['format'] ?? 'table';
 		if ( is_string( $format ) && in_array( $format, $formats, true ) ) {
 			return $format;
 		}
 		WP_CLI::error( sprintf( 'Unknown format; use one of: %s.', implode( ', ', $formats ) ) );
-		return null;
 	}
 }

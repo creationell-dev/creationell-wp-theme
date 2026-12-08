@@ -416,10 +416,8 @@ final class Rights_Page {
 				$self || Capabilities::is_locked( self::ADMINS ) ? ' disabled' : '',
 				esc_html(
 					$self
-						/* translators: 1: display name, 2: user login. */
-						? sprintf( __( '%1$s (%2$s, your account cannot be restricted)', 'creationell-wp-theme' ), $admin['name'], $admin['login'] )
-						/* translators: 1: display name, 2: user login. */
-						: sprintf( __( '%1$s (%2$s)', 'creationell-wp-theme' ), $admin['name'], $admin['login'] )
+						? /* translators: 1: display name, 2: user login. */ sprintf( __( '%1$s (%2$s, your account cannot be restricted)', 'creationell-wp-theme' ), $admin['name'], $admin['login'] )
+						: /* translators: 1: display name, 2: user login. */ sprintf( __( '%1$s (%2$s)', 'creationell-wp-theme' ), $admin['name'], $admin['login'] )
 				)
 			);
 		}

@@ -82,7 +82,6 @@ final class Wpml_Command {
 		$format = $assoc_args['format'] ?? 'table';
 		if ( ! is_string( $format ) || ! in_array( $format, self::FORMATS, true ) ) {
 			WP_CLI::error( sprintf( 'Unknown format; use one of: %s.', implode( ', ', self::FORMATS ) ) );
-			return;
 		}
 
 		$status = Wpml_Integration::status();

@@ -2,7 +2,7 @@
 
 The theme works with a few plugins. For each one this file says what the theme expects, which module belongs to it, which hooks and constants count and where the documentation lives. Module states and reasons: [child-theme.md](child-theme.md#module-states); every module in one table: [reference/modules.md](reference/modules.md).
 
-Check which plugins run with `wp plugin list` or `wp plugin is-active <plugin>`; both only read. Installing, activating or updating a plugin writes: on a site that is not local, ask the human first.
+Check which plugins run with `wp plugin list --context=cli` or `wp plugin is-active <plugin> --context=cli`; both only read. Without `--context=cli`, WP-CLI 3 runs every command of the groups plugin and theme inside wp-admin as the first administrator, and the hooks of wp-admin can write (theme snapshot, update checks, upgrade routines of plugins). Installing, activating or updating a plugin writes: on a site that is not local, ask the human first.
 
 ## CreaBootstrapBlocks
 

@@ -1,20 +1,20 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-08T11:03:27+00:00\n"
 "Project-Id-Version: creationell Theme\n"
 "Report-Msgid-Bugs-To: https://www.creationell.de/\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T11:00:43+01:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: creationell-wp-theme\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:2
 #: inc/blocks/patterns.php:24
 #: modules/header-footer/inc/class-header-footer-module.php:64
 #: modules/post-lists/inc/class-post-lists-module.php:235
@@ -23,22 +23,22 @@ msgid "creationell Theme"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:3
 msgid "https://github.com/creationell-dev/creationell-wp-theme"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:6
 msgid "Classic WordPress theme with Bootstrap 5 for the block editor and the Bootstrap blocks of creationell, based on Bootscore (MIT)."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:4
 msgid "creationell® – die Werbeagentur"
 msgstr ""
 
 #. Author URI of the theme
-#: style.css
+#: style.css:5
 msgid "https://www.creationell.de/"
 msgstr ""
 
@@ -115,7 +115,7 @@ msgid "Leave a Comment to %s"
 msgstr ""
 
 #: comments.php:144
-#: src/admin/class-consent-services-page.php:1048
+#: src/admin/class-consent-services-page.php:1047
 #: src/admin/class-module-page.php:575
 #: src/admin/class-transfer-page.php:1018
 msgid "Cancel"
@@ -197,7 +197,7 @@ msgstr ""
 #: inc/comments.php:50
 #: inc/comments.php:88
 #: inc/template-tags.php:268
-#: src/admin/class-consent-services-page.php:1207
+#: src/admin/class-consent-services-page.php:1205
 msgid "Edit"
 msgstr ""
 
@@ -214,7 +214,7 @@ msgstr ""
 
 #: inc/comments.php:144
 #: modules/consent/inc/class-texts.php:669
-#: src/admin/class-consent-services-page.php:1893
+#: src/admin/class-consent-services-page.php:1887
 msgid "Name"
 msgstr ""
 
@@ -254,8 +254,8 @@ msgid "Current Page"
 msgstr ""
 
 #: inc/pagination.php:53
-#: template-parts/post-lists/pagination.php:44
-#: template-parts/post-lists/pagination.php:48
+#: template-parts/post-lists/pagination.php:43
+#: template-parts/post-lists/pagination.php:47
 msgid "Page"
 msgstr ""
 
@@ -677,8 +677,8 @@ msgid "Button"
 msgstr ""
 
 #: modules/consent/inc/class-links.php:102
-#: modules/consent/inc/class-texts.php:766
-#: src/admin/class-consent-services-page.php:1896
+#: modules/consent/inc/class-texts.php:765
+#: src/admin/class-consent-services-page.php:1890
 msgid "Privacy policy"
 msgstr ""
 
@@ -748,19 +748,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: modules/consent/inc/class-texts.php:670
-#: src/admin/class-consent-services-page.php:1388
+#: src/admin/class-consent-services-page.php:1384
 #: src/admin/class-module-page.php:420
 #: src/admin/class-rights-page.php:361
 msgid "Description"
 msgstr ""
 
 #: modules/consent/inc/class-texts.php:671
-#: src/admin/class-consent-services-page.php:1902
+#: src/admin/class-consent-services-page.php:1896
 msgid "Duration"
 msgstr ""
 
 #: modules/consent/inc/class-texts.php:674
-#: src/admin/class-consent-services-page.php:1177
+#: src/admin/class-consent-services-page.php:1175
 msgid "Service"
 msgstr ""
 
@@ -769,48 +769,48 @@ msgid "(opens in a new tab)"
 msgstr ""
 
 #. translators: %s: name of the provider of a service.
-#: modules/consent/inc/class-texts.php:765
+#: modules/consent/inc/class-texts.php:764
 #, php-format
 msgid "of %s (opens in a new tab)"
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:769
+#: modules/consent/inc/class-texts.php:768
 msgid "Also sets cookies on domains of the provider; the website cannot delete them."
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:789
-#: src/admin/class-consent-services-page.php:1005
+#: modules/consent/inc/class-texts.php:788
+#: src/admin/class-consent-services-page.php:1004
 msgid "Necessary"
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:790
+#: modules/consent/inc/class-texts.php:789
 msgid "These cookies are needed for the website to work, for example to store your cookie choice."
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:793
-#: src/admin/class-consent-services-page.php:1006
+#: modules/consent/inc/class-texts.php:792
+#: src/admin/class-consent-services-page.php:1005
 msgid "Functional"
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:794
+#: modules/consent/inc/class-texts.php:793
 msgid "These cookies remember settings and enable extra functions, such as embedded content."
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:797
-#: src/admin/class-consent-services-page.php:1007
+#: modules/consent/inc/class-texts.php:796
+#: src/admin/class-consent-services-page.php:1006
 msgid "Statistics"
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:798
+#: modules/consent/inc/class-texts.php:797
 msgid "These cookies help us understand how visitors use the website, so that we can improve it."
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:801
-#: src/admin/class-consent-services-page.php:1008
+#: modules/consent/inc/class-texts.php:800
+#: src/admin/class-consent-services-page.php:1007
 msgid "Marketing"
 msgstr ""
 
-#: modules/consent/inc/class-texts.php:802
+#: modules/consent/inc/class-texts.php:801
 msgid "These cookies are used to show relevant advertising and to measure its reach."
 msgstr ""
 
@@ -1436,7 +1436,7 @@ msgstr ""
 
 #: modules/post-lists/i18n-strings.php:45
 #: modules/post-slider/i18n-strings.php:51
-#: src/admin/class-consent-services-page.php:1383
+#: src/admin/class-consent-services-page.php:1379
 msgid "Title"
 msgstr ""
 
@@ -1771,22 +1771,27 @@ msgid "Empty shows \"Related posts\"."
 msgstr ""
 
 #. Template Name of the theme
+#: page-templates/page-blank.php:3
 msgid "Blank"
 msgstr ""
 
 #. Template Name of the theme
+#: page-templates/page-full-width-image.php:3
 msgid "Full Width Image"
 msgstr ""
 
 #. Template Name of the theme
+#: page-templates/page-sidebar-left.php:3
 msgid "Left Sidebar"
 msgstr ""
 
 #. Template Name of the theme
+#: page-templates/page-sidebar-none.php:3
+#: single-templates/single-sidebar-none.php:3
 msgid "No Sidebar"
 msgstr ""
 
-#: patterns/c-alert-danger.php
+#: patterns/c-alert-danger.php:3
 msgctxt "Pattern title"
 msgid "c - Alert-danger with icon and dismiss button"
 msgstr ""
@@ -1795,7 +1800,7 @@ msgstr ""
 msgid "A dismissing danger alert with an icon and a <a href=\"#\">link</a>."
 msgstr ""
 
-#: patterns/c-alert-info.php
+#: patterns/c-alert-info.php:3
 msgctxt "Pattern title"
 msgid "c - Alert-info"
 msgstr ""
@@ -1804,22 +1809,22 @@ msgstr ""
 msgid "A simple info alert with a <a href=\"#\">link</a>."
 msgstr ""
 
-#: patterns/c-btn-danger-lg.php
+#: patterns/c-btn-danger-lg.php:3
 msgctxt "Pattern title"
 msgid "c - Button danger lg"
 msgstr ""
 
-#: patterns/c-btn-outline-secondary-sm.php
+#: patterns/c-btn-outline-secondary-sm.php:3
 msgctxt "Pattern title"
 msgid "c - Button outline-secondary sm"
 msgstr ""
 
-#: patterns/c-btn-primary.php
+#: patterns/c-btn-primary.php:3
 msgctxt "Pattern title"
 msgid "c - Button primary"
 msgstr ""
 
-#: patterns/c-card-basic.php
+#: patterns/c-card-basic.php:3
 msgctxt "Pattern title"
 msgid "c - Card basic with image"
 msgstr ""
@@ -1834,7 +1839,7 @@ msgstr ""
 msgid "Some quick example text to build on the card title and make up the bulk of the card's content."
 msgstr ""
 
-#: patterns/c-card-header-footer.php
+#: patterns/c-card-header-footer.php:3
 msgctxt "Pattern title"
 msgid "c - Card with header and footer"
 msgstr ""
@@ -1847,12 +1852,12 @@ msgstr ""
 msgid "Card footer"
 msgstr ""
 
-#: patterns/c-card-widget-categories.php
+#: patterns/c-card-widget-categories.php:3
 msgctxt "Pattern title"
 msgid "c - Card with category widget"
 msgstr ""
 
-#: patterns/c-cards-pricing.php
+#: patterns/c-cards-pricing.php:3
 msgctxt "Pattern title"
 msgid "c - Cards pricing"
 msgstr ""
@@ -1935,7 +1940,7 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: patterns/c-hero-img-left.php
+#: patterns/c-hero-img-left.php:3
 msgctxt "Pattern title"
 msgid "c - Hero img left"
 msgstr ""
@@ -1949,7 +1954,7 @@ msgstr ""
 msgid "This is a two column hero with left aligned image and CTA buttons."
 msgstr ""
 
-#: patterns/c-hero-img-right.php
+#: patterns/c-hero-img-right.php:3
 msgctxt "Pattern title"
 msgid "c - Hero img right"
 msgstr ""
@@ -1958,7 +1963,7 @@ msgstr ""
 msgid "This is a two column hero with right aligned image and CTA buttons."
 msgstr ""
 
-#: patterns/c-hero-jumbotron.php
+#: patterns/c-hero-jumbotron.php:3
 msgctxt "Pattern title"
 msgid "c - Hero jumbotron"
 msgstr ""
@@ -1971,17 +1976,17 @@ msgstr ""
 msgid "This is a simple Bootstrap jumbotron, recreated with built-in utility classes."
 msgstr ""
 
-#: patterns/header-footer/footer-default.php
+#: patterns/header-footer/footer-default.php:3
 msgctxt "Pattern title"
 msgid "Footer"
 msgstr ""
 
-#: patterns/header-footer/header-default.php
+#: patterns/header-footer/header-default.php:3
 msgctxt "Pattern title"
 msgid "Header"
 msgstr ""
 
-#: patterns/l-container.php
+#: patterns/l-container.php:3
 msgctxt "Pattern title"
 msgid "l - Container"
 msgstr ""
@@ -1990,27 +1995,27 @@ msgstr ""
 msgid "This is a <code>container</code>"
 msgstr ""
 
-#: patterns/l-grid-col-3.php
+#: patterns/l-grid-col-3.php:3
 msgctxt "Pattern title"
 msgid "l - Grid 3/3/3/3"
 msgstr ""
 
-#: patterns/l-grid-col-4-col-8.php
+#: patterns/l-grid-col-4-col-8.php:3
 msgctxt "Pattern title"
 msgid "l - Grid 4/8"
 msgstr ""
 
-#: patterns/l-grid-col-6.php
+#: patterns/l-grid-col-6.php:3
 msgctxt "Pattern title"
 msgid "l - Grid 6/6"
 msgstr ""
 
-#: patterns/l-grid-col-8-col-4.php
+#: patterns/l-grid-col-8-col-4.php:3
 msgctxt "Pattern title"
 msgid "l - Grid 8/4"
 msgstr ""
 
-#: patterns/s-heading-subtitle.php
+#: patterns/s-heading-subtitle.php:3
 msgctxt "Pattern title"
 msgid "s - Heading and subtitle"
 msgstr ""
@@ -2027,7 +2032,7 @@ msgstr ""
 msgid "Some content inside the <code>container</code>."
 msgstr ""
 
-#: patterns/s-hero-img-left.php
+#: patterns/s-hero-img-left.php:3
 msgctxt "Pattern title"
 msgid "s - Hero image left"
 msgstr ""
@@ -2041,7 +2046,7 @@ msgstr ""
 msgid "This <code>section</code> features a two-column hero with a left-aligned image and CTA buttons wrapped in a <code>container</code>. Use it on the <code>page-blank</code> template."
 msgstr ""
 
-#: patterns/s-hero-img-right.php
+#: patterns/s-hero-img-right.php:3
 msgctxt "Pattern title"
 msgid "s - Hero image right"
 msgstr ""
@@ -2050,7 +2055,7 @@ msgstr ""
 msgid "This <code>section</code> features a two-column hero with a right-aligned image and CTA buttons wrapped in a <code>container</code>. Use it on the <code>page-blank</code> template."
 msgstr ""
 
-#: patterns/s-hero-jumbotron.php
+#: patterns/s-hero-jumbotron.php:3
 msgctxt "Pattern title"
 msgid "s - Hero jumbotron"
 msgstr ""
@@ -2077,6 +2082,7 @@ msgid "Open side menu"
 msgstr ""
 
 #. Template Name of the theme
+#: single-templates/single-full-width-image.php:3
 msgid "Full width image"
 msgstr ""
 
@@ -2089,71 +2095,71 @@ msgid "Post navigation"
 msgstr ""
 
 #. Template Name of the theme
+#: single-templates/single-sidebar-left.php:3
 msgid "Sidebar left"
 msgstr ""
 
 #: src/admin/class-consent-services-page.php:225
 #: src/admin/class-consent-services-page.php:226
-#: src/admin/class-consent-services-page.php:371
+#: src/admin/class-consent-services-page.php:370
 #: src/admin/class-rights-page.php:287
 #: src/settings/transfer/class-consent-services-section.php:77
 msgid "Cookies and services"
 msgstr ""
 
 #. translators: %s: error message.
-#: src/admin/class-consent-services-page.php:315
+#: src/admin/class-consent-services-page.php:314
 #, php-format
 msgid "Error: %s"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:376
+#: src/admin/class-consent-services-page.php:375
 msgid "The cookie consent module is off. The entries take effect as soon as it is switched on."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:378
+#: src/admin/class-consent-services-page.php:377
 msgid "Go to the theme modules"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:381
+#: src/admin/class-consent-services-page.php:380
 msgid "The services listed here appear in the cookie settings dialog. Their cookies, except those of the category Necessary, are deleted when a visitor withdraws the consent."
 msgstr ""
 
-#. translators: %s: name of the service.
-#: src/admin/class-consent-services-page.php:393
-#: src/admin/class-consent-services-page.php:1417
+#: src/admin/class-consent-services-page.php:392
+#: src/admin/class-consent-services-page.php:1412
 msgid "Add service"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:578
-#: src/admin/class-consent-services-page.php:1422
+#: src/admin/class-consent-services-page.php:577
+#: src/admin/class-consent-services-page.php:1417
 msgid "Create new services in the default language."
 msgstr ""
 
 #. translators: 1: number of the cookie group, 2: label of the field.
-#: src/admin/class-consent-services-page.php:876
+#: src/admin/class-consent-services-page.php:875
 #, php-format
 msgid "Cookie %1$d, %2$s"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:948
+#: src/admin/class-consent-services-page.php:947
 msgid "Choose an active language to edit the texts."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:969
+#: src/admin/class-consent-services-page.php:968
 msgid "Visitors who already made a choice are not asked about the changed services until the revision is raised."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:970
+#: src/admin/class-consent-services-page.php:969
 msgid "Ask visitors again (raise revision)"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1023
-#: src/admin/class-consent-services-page.php:1046
+#: src/admin/class-consent-services-page.php:1022
+#: src/admin/class-consent-services-page.php:1045
 msgid "Delete service"
 msgstr ""
 
 #. translators: 1: name of the service, 2: number of cookies.
-#: src/admin/class-consent-services-page.php:1029
+#: src/admin/class-consent-services-page.php:1028
 #, php-format
 msgid "Delete the service %1$s with %2$d cookie? Its texts in all languages are deleted too."
 msgid_plural "Delete the service %1$s with %2$d cookies? Its texts in all languages are deleted too."
@@ -2161,378 +2167,377 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: title of the category of the preset.
-#: src/admin/class-consent-services-page.php:1102
+#: src/admin/class-consent-services-page.php:1101
 #, php-format
 msgid "This service comes from a preset in category %s. Cookies in Necessary are never deleted."
 msgstr ""
 
 #. translators: %s: title of the category.
-#: src/admin/class-consent-services-page.php:1126
+#: src/admin/class-consent-services-page.php:1124
 #, php-format
 msgid "Error: the category texts were not saved; check the texts of %s."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1127
+#: src/admin/class-consent-services-page.php:1125
 msgid "Error: the category texts were not saved; check the marked fields."
 msgstr ""
 
 #. translators: %s: name of the service.
 #. translators: %s: title of the area.
 #. translators: %s: comma-separated labels of settings.
-#: src/admin/class-consent-services-page.php:1130
+#: src/admin/class-consent-services-page.php:1128
 #: src/admin/class-rights-page.php:334
 #: src/admin/class-settings-notices.php:154
 #, php-format
 msgid "Saved: %s."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1131
+#: src/admin/class-consent-services-page.php:1129
 msgid "Nothing changed."
 msgstr ""
 
 #. translators: %s: name of the service.
 #. translators: %s: title of the area.
-#: src/admin/class-consent-services-page.php:1131
+#: src/admin/class-consent-services-page.php:1129
 #: src/admin/class-rights-page.php:336
 #, php-format
 msgid "Unchanged: %s."
 msgstr ""
 
 #. translators: %s: name of the service.
-#: src/admin/class-consent-services-page.php:1133
+#: src/admin/class-consent-services-page.php:1131
 #, php-format
 msgid "Deleted: %s."
 msgstr ""
 
 #. translators: %s: name of the service.
-#: src/admin/class-consent-services-page.php:1135
+#: src/admin/class-consent-services-page.php:1133
 #, php-format
 msgid "Preset added: %s."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1136
+#: src/admin/class-consent-services-page.php:1134
 msgid "Error: this preset is already in the list of services."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1137
+#: src/admin/class-consent-services-page.php:1135
 msgid "The category texts are saved."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1139
+#: src/admin/class-consent-services-page.php:1137
 msgid "Error: the request is not valid; nothing was changed."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1140
+#: src/admin/class-consent-services-page.php:1138
 msgid "Error: this service does not exist."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1141
+#: src/admin/class-consent-services-page.php:1139
 msgid "The revision is raised: every visitor is asked again."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1142
+#: src/admin/class-consent-services-page.php:1140
 msgid "Error: the revision has changed in the meantime; it was not raised again."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1143
+#: src/admin/class-consent-services-page.php:1141
 msgid "Error: the revision cannot be raised; it is at most 9999."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1144
+#: src/admin/class-consent-services-page.php:1142
 msgid "Error: the child theme or a constant locks the revision."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1172
+#: src/admin/class-consent-services-page.php:1170
 msgid "Services"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1178
-#: src/admin/class-consent-services-page.php:1895
+#: src/admin/class-consent-services-page.php:1176
+#: src/admin/class-consent-services-page.php:1889
 msgid "Provider"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1179
-#: src/admin/class-consent-services-page.php:1578
-#: src/admin/class-consent-services-page.php:1704
+#: src/admin/class-consent-services-page.php:1177
+#: src/admin/class-consent-services-page.php:1573
+#: src/admin/class-consent-services-page.php:1699
 msgid "Cookies"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1180
+#: src/admin/class-consent-services-page.php:1178
 #: src/admin/class-rights-page.php:363
 msgid "Origin"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1181
+#: src/admin/class-consent-services-page.php:1179
 msgid "Actions"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1193
-#: src/admin/class-consent-services-page.php:1695
+#: src/admin/class-consent-services-page.php:1191
+#: src/admin/class-consent-services-page.php:1690
 msgid "Operator of this website"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1217
+#: src/admin/class-consent-services-page.php:1215
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: name of the service whose cookie replaces the one of the child theme.
-#: src/admin/class-consent-services-page.php:1231
+#: src/admin/class-consent-services-page.php:1228
 #, php-format
 msgid "Child theme – replaced by %s"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1232
+#: src/admin/class-consent-services-page.php:1229
 msgid "Child theme – read only"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1237
+#: src/admin/class-consent-services-page.php:1234
 msgid "No services in this category."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1253
+#: src/admin/class-consent-services-page.php:1250
 msgid "Backend"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1258
+#: src/admin/class-consent-services-page.php:1255
 #: src/admin/class-transfer-page.php:837
 #: src/admin/class-transfer-page.php:1795
 msgid "Import"
 msgstr ""
 
 #. translators: 1: name of the preset, 2: date the preset was checked, YYYY-MM-DD.
-#: src/admin/class-consent-services-page.php:1262
+#: src/admin/class-consent-services-page.php:1259
 #, php-format
 msgid "Preset %1$s, as of %2$s"
 msgstr ""
 
 #. translators: %s: date of the newer preset, YYYY-MM-DD.
-#: src/admin/class-consent-services-page.php:1266
+#: src/admin/class-consent-services-page.php:1263
 #, php-format
 msgid "Preset newer: as of %s."
 msgstr ""
 
 #. translators: %s: date the preset was checked, YYYY-MM-DD.
-#: src/admin/class-consent-services-page.php:1282
+#: src/admin/class-consent-services-page.php:1279
 #, php-format
 msgid "Information from the provider's documents, as of %s. Not legally reviewed; check before going live."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1291
+#: src/admin/class-consent-services-page.php:1288
 msgid "Sources:"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1308
+#: src/admin/class-consent-services-page.php:1305
 msgid "Add a preset"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1314
+#: src/admin/class-consent-services-page.php:1311
 msgid "Preset"
 msgstr ""
 
 #. translators: %s: name of the preset.
-#: src/admin/class-consent-services-page.php:1324
+#: src/admin/class-consent-services-page.php:1320
 #, php-format
 msgid "%s (already applied)"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1329
+#: src/admin/class-consent-services-page.php:1325
 msgid "Add preset"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1331
+#: src/admin/class-consent-services-page.php:1327
 msgid "About the presets"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1351
+#: src/admin/class-consent-services-page.php:1347
 msgid "Category texts"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1353
+#: src/admin/class-consent-services-page.php:1349
 msgid "Choose a language in the admin bar to edit the category texts."
 msgstr ""
 
 #. translators: 1: language name, e.g. "English"; 2: language code, e.g. "en".
-#: src/admin/class-consent-services-page.php:1369
-#: src/admin/class-consent-services-page.php:1442
+#: src/admin/class-consent-services-page.php:1365
+#: src/admin/class-consent-services-page.php:1437
 #, php-format
 msgid "Texts for: %1$s (%2$s)"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1371
+#: src/admin/class-consent-services-page.php:1367
 msgid "An empty field uses the text of the child theme or of the theme. The title has at most 120 characters, the description at most 2000; the description may contain links, bold and italic text and line breaks."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1378
+#: src/admin/class-consent-services-page.php:1374
 msgid "Error: check the texts of this category."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1393
+#: src/admin/class-consent-services-page.php:1389
 msgid "Save category texts"
 msgstr ""
 
 #. translators: %s: name of the service.
-#: src/admin/class-consent-services-page.php:1417
+#: src/admin/class-consent-services-page.php:1412
 #, php-format
 msgid "Edit service: %s"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1422
+#: src/admin/class-consent-services-page.php:1417
 msgid "Choose a language in the admin bar to edit the service."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1437
+#: src/admin/class-consent-services-page.php:1432
 msgid "The entered values are no longer available; the stored values are shown."
 msgstr ""
 
 #. translators: 1: label of the field, 2: error message.
-#: src/admin/class-consent-services-page.php:1505
+#: src/admin/class-consent-services-page.php:1500
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1524
+#: src/admin/class-consent-services-page.php:1519
 msgid "The form arrived incomplete; check the server limit max_input_vars."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1525
+#: src/admin/class-consent-services-page.php:1520
 msgid "The service was changed in the meantime. Please reload."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1526
+#: src/admin/class-consent-services-page.php:1521
 msgid "The service was not saved. Check the marked fields."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1549
+#: src/admin/class-consent-services-page.php:1544
 msgid "Choose a category"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1560
+#: src/admin/class-consent-services-page.php:1555
 msgid "Empty: the operator of this website."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1561
+#: src/admin/class-consent-services-page.php:1556
 msgid "Address of the privacy policy of the provider, starting with https://."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1578
+#: src/admin/class-consent-services-page.php:1573
 msgid "A group with an empty name, purpose and duration is ignored."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1614
+#: src/admin/class-consent-services-page.php:1609
 msgid "Save service"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1616
+#: src/admin/class-consent-services-page.php:1611
 msgid "More cookies"
 msgstr ""
 
 #. translators: %d: most cookies of a service.
-#: src/admin/class-consent-services-page.php:1618
+#: src/admin/class-consent-services-page.php:1613
 #, php-format
 msgid "At most %d cookies per service."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1637
+#: src/admin/class-consent-services-page.php:1632
 msgid "Change these fields in the default language."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1662
-#: src/admin/class-consent-services-page.php:1664
+#: src/admin/class-consent-services-page.php:1657
+#: src/admin/class-consent-services-page.php:1659
 #: src/admin/class-transfer-page.php:1639
 msgid "Yes"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1662
-#: src/admin/class-consent-services-page.php:1664
+#: src/admin/class-consent-services-page.php:1657
+#: src/admin/class-consent-services-page.php:1659
 #: src/admin/class-transfer-page.php:1639
 msgid "No"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1672
+#: src/admin/class-consent-services-page.php:1667
 msgid "Save texts"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1697
-#: src/admin/class-consent-services-page.php:1704
+#: src/admin/class-consent-services-page.php:1692
+#: src/admin/class-consent-services-page.php:1699
 #: src/admin/class-transfer-page.php:1340
 msgid "None"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1717
+#: src/admin/class-consent-services-page.php:1712
 msgid "Back to the overview"
 msgstr ""
 
-#. translators: %s: text of the default language.
-#: src/admin/class-consent-services-page.php:1862
+#: src/admin/class-consent-services-page.php:1856
 msgid "Standard language: no text."
 msgstr ""
 
 #. translators: %s: text of the default language.
-#: src/admin/class-consent-services-page.php:1862
+#: src/admin/class-consent-services-page.php:1856
 #, php-format
 msgid "Standard language: %s"
 msgstr ""
 
 #. translators: %d: number of the cookie group.
-#: src/admin/class-consent-services-page.php:1878
+#: src/admin/class-consent-services-page.php:1872
 #, php-format
 msgid "New cookie %d"
 msgstr ""
 
 #. translators: 1: number of the cookie group, 2: cookie name.
-#: src/admin/class-consent-services-page.php:1881
+#: src/admin/class-consent-services-page.php:1875
 #, php-format
 msgid "Cookie %1$d: %2$s"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1894
+#: src/admin/class-consent-services-page.php:1888
 msgid "Category"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1897
+#: src/admin/class-consent-services-page.php:1891
 msgid "Purpose"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1898
+#: src/admin/class-consent-services-page.php:1892
 msgid "Cookie name"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1899
+#: src/admin/class-consent-services-page.php:1893
 msgid "Kind of name"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1900
+#: src/admin/class-consent-services-page.php:1894
 msgid "Set on this website"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1901
+#: src/admin/class-consent-services-page.php:1895
 msgid "Also delete on the parent domain"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1903
+#: src/admin/class-consent-services-page.php:1897
 msgid "Remove this cookie"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1916
+#: src/admin/class-consent-services-page.php:1910
 msgid "Exact name"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1917
+#: src/admin/class-consent-services-page.php:1911
 msgid "Starts with"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:1918
+#: src/admin/class-consent-services-page.php:1912
 msgid "Regular expression"
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:2308
+#: src/admin/class-consent-services-page.php:2302
 #: src/consent/class-consent-service-catalog.php:89
 #: src/consent/class-consent-services-store.php:135
 #: src/settings/transfer/class-consent-services-section.php:201
 msgid "You are not allowed to change the cookies and services."
 msgstr ""
 
-#: src/admin/class-consent-services-page.php:2319
+#: src/admin/class-consent-services-page.php:2313
 msgid "You are not allowed to raise the consent revision."
 msgstr ""
 
@@ -2645,7 +2650,7 @@ msgid "State of %s"
 msgstr ""
 
 #: src/admin/class-module-page.php:484
-#: src/admin/class-rights-page.php:460
+#: src/admin/class-rights-page.php:458
 #: src/admin/class-transfer-page.php:1692
 #: src/settings/acf/class-options-pages.php:125
 msgid "Save"
@@ -2805,12 +2810,12 @@ msgid "Set by the child theme"
 msgstr ""
 
 #: src/admin/class-module-page.php:792
-#: src/admin/class-rights-page.php:499
+#: src/admin/class-rights-page.php:497
 msgid "Set on this page"
 msgstr ""
 
 #: src/admin/class-module-page.php:794
-#: src/admin/class-rights-page.php:500
+#: src/admin/class-rights-page.php:498
 msgid "Locked by the child theme"
 msgstr ""
 
@@ -2960,54 +2965,54 @@ msgid "Administrators marked here cannot use the areas of the agency (design, mo
 msgstr ""
 
 #. translators: 1: display name, 2: user login.
-#: src/admin/class-rights-page.php:420
+#: src/admin/class-rights-page.php:419
 #, php-format
 msgid "%1$s (%2$s, your account cannot be restricted)"
 msgstr ""
 
 #. translators: 1: display name, 2: user login.
-#: src/admin/class-rights-page.php:422
+#: src/admin/class-rights-page.php:420
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: src/admin/class-rights-page.php:462
+#: src/admin/class-rights-page.php:460
 msgid "Back to the default"
 msgstr ""
 
-#: src/admin/class-rights-page.php:476
+#: src/admin/class-rights-page.php:474
 msgid "Colors and fonts."
 msgstr ""
 
-#: src/admin/class-rights-page.php:477
+#: src/admin/class-rights-page.php:475
 msgid "Switching theme modules on and off."
 msgstr ""
 
-#: src/admin/class-rights-page.php:478
+#: src/admin/class-rights-page.php:476
 msgid "Exporting and importing the theme settings."
 msgstr ""
 
-#: src/admin/class-rights-page.php:479
+#: src/admin/class-rights-page.php:477
 msgid "The menus assigned to the header and the footer."
 msgstr ""
 
-#: src/admin/class-rights-page.php:480
+#: src/admin/class-rights-page.php:478
 msgid "Consent services and their cookies in the cookie banner."
 msgstr ""
 
-#: src/admin/class-rights-page.php:481
+#: src/admin/class-rights-page.php:479
 msgid "Texts such as the footer, the contact details and the cookie banner."
 msgstr ""
 
-#: src/admin/class-rights-page.php:482
+#: src/admin/class-rights-page.php:480
 msgid "Header and footer in the Site Editor."
 msgstr ""
 
-#: src/admin/class-rights-page.php:497
+#: src/admin/class-rights-page.php:495
 msgid "Default of the theme"
 msgstr ""
 
-#: src/admin/class-rights-page.php:498
+#: src/admin/class-rights-page.php:496
 msgid "Default of the child theme"
 msgstr ""
 
@@ -4851,7 +4856,7 @@ msgid "Post list navigation"
 msgstr ""
 
 #. translators: %d: number of the paginated post list on the page, from 2.
-#: template-parts/post-lists/pagination.php:39
+#: template-parts/post-lists/pagination.php:38
 #, php-format
 msgid "Post list navigation %d"
 msgstr ""

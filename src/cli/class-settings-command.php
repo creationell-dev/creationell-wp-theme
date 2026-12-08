@@ -148,7 +148,6 @@ final class Settings_Command {
 		$filter = $assoc_args['section'] ?? null;
 		if ( null !== $filter && ( ! is_string( $filter ) || ! in_array( $filter, Definition::SECTIONS, true ) ) ) {
 			WP_CLI::error( sprintf( 'Unknown section; use one of: %s.', implode( ', ', Definition::SECTIONS ) ) );
-			return;
 		}
 		$settings = Settings::instance();
 		$items    = array();
@@ -261,7 +260,6 @@ final class Settings_Command {
 	public function set( array $args, array $assoc_args ): void {
 		if ( ! isset( $args[0], $args[1] ) || '' === $args[0] ) {
 			WP_CLI::error( 'Usage: wp creationell-theme settings set <key> <value> [--lang=<code>].' );
-			return;
 		}
 		$ctx    = self::context( $assoc_args );
 		$setter = Setter::instance();
@@ -419,7 +417,6 @@ final class Settings_Command {
 
 		if ( ! $result->succeeded() ) {
 			WP_CLI::error( self::refusal( $result, $ctx ) );
-			return;
 		}
 		$shown = $result->key . ( isset( $result->data['lang'] ) && is_string( $result->data['lang'] ) ? ' (' . $result->data['lang'] . ')' : '' );
 		if ( Set_Status::SAVED === $result->status ) {
@@ -506,7 +503,6 @@ final class Settings_Command {
 			return $lang;
 		}
 		WP_CLI::error( sprintf( 'Unknown language %1$s; active languages: %2$s.', is_string( $lang ) ? $lang : '?', implode( ', ', $active ) ) );
-		return $language->default();
 	}
 
 	/**
@@ -546,7 +542,6 @@ final class Settings_Command {
 			return $value;
 		}
 		WP_CLI::error( sprintf( 'Unknown %1$s; use one of: %2$s.', $name, implode( ', ', $choices ) ) );
-		return $fallback;
 	}
 
 	/**

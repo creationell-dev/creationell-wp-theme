@@ -120,6 +120,10 @@ final class Doctor_Command {
 	/**
 	 * Reports the state of the theme.
 	 *
+	 * The table shows each value as text. WP-CLI 3 cuts a value longer than 2,048
+	 * bytes, such as the settings values, and ends it with "..."; the format json
+	 * shows complete values.
+	 *
 	 * ## OPTIONS
 	 *
 	 * [--format=<format>]
@@ -146,7 +150,6 @@ final class Doctor_Command {
 		$format = $assoc_args['format'] ?? 'table';
 		if ( ! is_string( $format ) || ! in_array( $format, self::FORMATS, true ) ) {
 			WP_CLI::error( 'Unknown format; use --format=table or --format=json.' );
-			return;
 		}
 
 		$report = array();

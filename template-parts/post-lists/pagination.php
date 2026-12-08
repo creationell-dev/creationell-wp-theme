@@ -35,8 +35,7 @@ if ( array() === $creationell_wp_theme_links ) {
 }
 $creationell_wp_theme_label = 1 === $creationell_wp_theme_instance
 	? __( 'Post list navigation', 'creationell-wp-theme' )
-	/* translators: %d: number of the paginated post list on the page, from 2. */
-	: sprintf( __( 'Post list navigation %d', 'creationell-wp-theme' ), $creationell_wp_theme_instance );
+	: /* translators: %d: number of the paginated post list on the page, from 2. */ sprintf( __( 'Post list navigation %d', 'creationell-wp-theme' ), $creationell_wp_theme_instance );
 ?>
 <nav class="creationell-theme-post-list__pagination mt-4" aria-label="<?php echo esc_attr( $creationell_wp_theme_label ); ?>"><ul class="pagination flex-wrap mb-0">
 	<?php foreach ( $creationell_wp_theme_links as $creationell_wp_theme_link ) : ?>

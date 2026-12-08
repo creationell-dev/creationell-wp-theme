@@ -1,6 +1,6 @@
 # creationell Theme
 
-**Version:** 0.7.1
+**Version:** 0.7.2
 
 **Requires at least:** 7.1
 
@@ -300,6 +300,33 @@ GPL-2.0-or-later, see `LICENSE`. Licenses of the included third-party code:
 `THIRD-PARTY-NOTICES`.
 
 ## Changelog
+
+### 0.7.2
+
+- WP-CLI 3: `wp` no longer prints four warnings on every call, whatever the
+  command ("… is registering an argument '--user' that conflicts with a global
+  argument of the same name"). The subcommands of
+  `wp creationell-theme consent services` listed the global parameter `--user`
+  as an option of their own; they now say in their help that they need it.
+  Calls with `--user` work as before.
+- WP-CLI 3: the help of `wp creationell-theme doctor` and the CLI reference say
+  that WP-CLI 3 cuts values longer than 2,048 bytes in the formats `table` and
+  `csv`; `--format=json` shows complete values.
+- Translations: the `translators:` comments of ten texts with placeholders
+  stand where WP-CLI 3 reads them, so translators see them in the template
+  again. The language files are built with WP-CLI 3; the translations are
+  unchanged.
+- Agent docs: `wp plugin` and `wp theme` commands run inside wp-admin as an
+  administrator under WP-CLI 3 and can write; the guides read plugins with
+  `--context=cli`. A site reached with `--alias=<name>` is not local. Import
+  previews cut long values; `--dry-run --format=json` shows complete rows.
+- Internal: statements after `WP_CLI::error()` that could never run are gone
+  from the WP-CLI commands; no command behaves differently.
+
+#### Notes for the update
+
+- Nothing to do. Sites with WP-CLI 2.x keep working; with WP-CLI 3 the
+  warnings about `--user` are gone after the update.
 
 ### 0.7.1
 

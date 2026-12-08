@@ -1,6 +1,6 @@
 # creationell Theme: notes for coding agents
 
-Applies to theme version 0.7.1.
+Applies to theme version 0.7.2.
 
 ## Precedence
 
@@ -41,11 +41,11 @@ Child theme: `functions.php` with the four filters of the parent theme for defau
 
 ## Ask before you change a site
 
-A site is local only when all three hold: `wp eval 'echo wp_get_environment_type();'` prints `local`, the address from `wp option get home` is a local address, and you run the command without `--ssh` and without an `@alias`. Every case you are unsure about is not local.
+A site is local only when all three hold: `wp eval 'echo wp_get_environment_type();'` prints `local`, the address from `wp option get home` is a local address, and you run the command without `--ssh`, without `--alias=<name>` or an `@alias`, and no `wp-cli.yml` that applies names an `ssh:` target. Every case you are unsure about is not local.
 
 A local address has the host `localhost`, a loopback address (`127.0.0.1` to `127.255.255.255`, `::1`), a name ending in `.localhost`, `.local` or `.test`, or a name that `getent hosts <host>` resolves to a loopback address.
 
-On a site that is not local, ask the human before every change: files (also over SFTP or SSH), WP-Admin, every writing `wp` command including `wp option` and `wp eval`, `wp creationell-theme css build` and every `--yes`. Reading is free.
+On a site that is not local, ask the human before every change: files (also over SFTP or SSH), WP-Admin, every writing `wp` command including `wp option` and `wp eval`, `wp creationell-theme css build` and every `--yes`. Reading is free. WP-CLI 3 runs the commands of the groups plugin and theme, such as `wp plugin list`, inside wp-admin as an administrator, which can write; add `--context=cli` to read only.
 
 A command counts as writing until [agent-guide/reference/cli.md](agent-guide/reference/cli.md) lists it as reading; WordPress commands count as reading only with `list`, `get`, `status` or `is-active`. The only `wp eval` you may run without asking is the environment check above.
 

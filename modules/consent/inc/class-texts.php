@@ -759,10 +759,9 @@ final class Texts {
 			}
 			$href = 1 === preg_match( '~^https?://~i', $url ) ? esc_url( $url ) : '';
 			if ( '' !== $href ) {
-				$hidden = '' === $provider
+				$hidden  = '' === $provider
 					? __( '(opens in a new tab)', 'creationell-wp-theme' )
-					/* translators: %s: name of the provider of a service. */
-					: sprintf( __( 'of %s (opens in a new tab)', 'creationell-wp-theme' ), $provider );
+					: /* translators: %s: name of the provider of a service. */ sprintf( __( 'of %s (opens in a new tab)', 'creationell-wp-theme' ), $provider );
 				$after[] = '<a href="' . $href . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Privacy policy', 'creationell-wp-theme' ) . '<span class="visually-hidden"> ' . esc_html( $hidden ) . '</span></a>';
 			}
 			if ( true === ( $service['third_party'] ?? false ) ) {

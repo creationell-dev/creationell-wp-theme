@@ -9,7 +9,7 @@ Build a contact form that starts from an accessible template and shows in the Bo
 - A child theme `creationell-wp-child-theme` is active; without one, ask the human for the project's child theme package.
 - On a site that is not local, ask the human before any step that changes it ([AGENTS.md](../../AGENTS.md)).
 - The plugins: Contact Form 7 6.0 or later; install the versions the project names. Forms start from a template of the plugin "Contact Form 7: Accessible Defaults". The theme brings no form templates.
-- `wp plugin list` shows which plugins are installed and active; it only reads.
+- `wp plugin list --context=cli` shows which plugins are installed and active; it only reads (without `--context=cli`, WP-CLI 3 runs it inside wp-admin, see [integrations](../integrations.md)).
 
 ## Steps
 
@@ -33,13 +33,13 @@ A field with the class `creationell-theme-cf7-raw` (`class:creationell-theme-cf7
 ## Check
 
 - `wp creationell-theme module status contact-form-7 --format=json` shows `effective` `active`; otherwise `reason` names the missing plugin or the active bs Contact Form 7.
-- `wp plugin is-active contact-form-7` ends with exit code 0, and `wp plugin list --name=contact-form-7 --field=version` prints 6.0 or later.
+- `wp plugin is-active contact-form-7 --context=cli` ends with exit code 0, and `wp plugin list --name=contact-form-7 --field=version --context=cli` prints 6.0 or later.
 - On the site, submit the empty form: the focus moves to the first invalid field and its error text shows. Then send it filled in.
 
 ## Common mistakes
 
 - bs Contact Form 7 still active: the module stays `off` with the reason `legacy_plugin:bs-contact-form-7/main.php`.
-- Contact Form 7 older than 6.0: the module shows `active` but adds nothing, and the forms keep the look of the plugin. Check the version with `wp plugin list --name=contact-form-7 --field=version`.
+- Contact Form 7 older than 6.0: the module shows `active` but adds nothing, and the forms keep the look of the plugin. Check the version with `wp plugin list --name=contact-form-7 --field=version --context=cli`.
 - A text field without its own label, or checkboxes without `use_label_element`: screen readers announce no name.
 - A consent checkbox without `acceptance_as_validation: on`: the submit button stays disabled.
 - Styling a form with classes in the form instead of the filters of the module.
