@@ -11,6 +11,7 @@ namespace Creationell\WpTheme\Modules\PostSlider;
 
 use Creationell\WpTheme\Modules\Module_Gate;
 use Creationell\WpTheme\Posts\Display_Options;
+use Creationell\WpTheme\Posts\Fetch_Select;
 use Creationell\WpTheme\Posts\Query_Args;
 use Creationell\WpTheme\Posts\Slider_Config;
 use Creationell\WpTheme\Settings\Registry;
@@ -142,6 +143,7 @@ final class Post_Slider_Module {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_front' ), 20, 0 );
 		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_canvas' ), 10, 0 );
 		add_filter( 'block_categories_all', array( self::class, 'block_categories' ), 10, 1 );
+		Fetch_Select::register();
 	}
 
 	/**

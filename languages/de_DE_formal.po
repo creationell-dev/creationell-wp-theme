@@ -17,8 +17,8 @@ msgstr ""
 #: style.css
 #: inc/blocks/patterns.php:24
 #: modules/header-footer/inc/class-header-footer-module.php:64
-#: modules/post-lists/inc/class-post-lists-module.php:233
-#: modules/post-slider/inc/class-post-slider-module.php:222
+#: modules/post-lists/inc/class-post-lists-module.php:235
+#: modules/post-slider/inc/class-post-slider-module.php:224
 msgid "creationell Theme"
 msgstr "creationell Theme"
 
@@ -846,7 +846,7 @@ msgid "Post lists"
 msgstr "Beitragslisten"
 
 #: modules/post-slider/i18n-strings.php:20
-#: modules/post-slider/inc/class-post-slider-module.php:313
+#: modules/post-slider/inc/class-post-slider-module.php:315
 #: modules/post-slider/module.php:25
 #: src/modules/class-module-catalog.php:169
 msgid "Post slider"
@@ -931,7 +931,7 @@ msgstr "Durch das Child-Theme gesperrt."
 
 #: src/consent/class-consent-services-store.php:138
 #: src/settings/acf/class-acf-adapter.php:625
-#: src/settings/class-setter.php:349
+#: src/settings/class-setter.php:351
 msgid "Choose one language; settings cannot be saved for all languages at once."
 msgstr "Wählen Sie eine Sprache; Einstellungen lassen sich nicht für alle Sprachen gleichzeitig speichern."
 
@@ -1114,40 +1114,40 @@ msgstr "Wählen Sie Ja oder Nein."
 msgid "Enter text."
 msgstr "Geben Sie einen Text ein."
 
-#: src/settings/class-setter.php:333
+#: src/settings/class-setter.php:335
 msgid "This setting does not exist."
 msgstr "Diese Einstellung gibt es nicht."
 
-#: src/settings/class-setter.php:337
+#: src/settings/class-setter.php:339
 msgid "Modules are switched on the modules page or with the module commands."
 msgstr "Module werden auf der Modulseite oder mit den Modulbefehlen geschaltet."
 
-#: src/settings/class-setter.php:340
+#: src/settings/class-setter.php:342
 msgid "You are not allowed to change this setting."
 msgstr "Sie dürfen diese Einstellung nicht ändern."
 
-#: src/settings/class-setter.php:343
+#: src/settings/class-setter.php:345
 msgid "The Bootstrap line cannot be switched in this theme version."
 msgstr "Die Bootstrap-Linie lässt sich in dieser Theme-Version nicht umschalten."
 
-#: src/settings/class-setter.php:346
+#: src/settings/class-setter.php:348
 msgid "This setting is locked by the child theme or a constant."
 msgstr "Diese Einstellung ist durch das Child-Theme oder eine Konstante gesperrt."
 
-#: src/settings/class-setter.php:353
+#: src/settings/class-setter.php:355
 msgid "This setting is the same in every language; change it in the default language."
 msgstr "Diese Einstellung gilt in jeder Sprache gleich; ändern Sie sie in der Standardsprache."
 
-#: src/settings/class-setter.php:356
+#: src/settings/class-setter.php:358
 msgid "The language code is invalid."
 msgstr "Der Sprachcode ist ungültig."
 
-#: src/settings/class-setter.php:554
+#: src/settings/class-setter.php:579
 msgid "white or black text"
 msgstr "weißer oder schwarzer Text"
 
 #. translators: 1: foreground color name, 2: background color name, 3: contrast ratio, 4: minimum ratio.
-#: src/settings/class-setter.php:562
+#: src/settings/class-setter.php:587
 #, php-format
 msgid "%1$s on %2$s has a contrast of %3$s:1, at least %4$s:1 is needed."
 msgstr "%1$s auf %2$s hat einen Kontrast von %3$s:1, nötig sind mindestens %4$s:1."
@@ -3668,7 +3668,7 @@ msgid "New search"
 msgstr "Neue Suche"
 
 #. translators: %d: number of the post slider on the page, from 2.
-#: modules/post-slider/inc/class-post-slider-module.php:316
+#: modules/post-slider/inc/class-post-slider-module.php:318
 #, php-format
 msgid "Post slider %d"
 msgstr "Beitrags-Slider %d"
@@ -5163,3 +5163,11 @@ msgstr "Dieses Bild kann nicht als Profilbild dienen: Wählen Sie ein Bild, das 
 #: template-parts/blog/home-no-match.php:18
 msgid "No posts match these filters."
 msgstr "Keine Beiträge passen zu diesen Filtern."
+
+#: src/settings/class-setter.php:386
+msgid "The value could not be removed from the database."
+msgstr "Der Wert konnte nicht aus der Datenbank entfernt werden."
+
+#: src/settings/class-setter.php:401
+msgid "The value could not be saved in the database."
+msgstr "Der Wert konnte nicht in der Datenbank gespeichert werden."

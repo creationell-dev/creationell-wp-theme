@@ -26,6 +26,7 @@ Every `settings set` and `module enable` below writes: on a site that is not loc
 ## Meta line and reading time
 
 - The meta line below the title shows date, reading time, author and comments: `blog_meta_date`, `blog_meta_reading_time`, `blog_meta_author`, `blog_meta_comments` (`1` or `0`).
+- Switch a part off with `0`, for example `wp creationell-theme settings set blog_meta_reading_time 0 --user=<login>`; `settings list` then shows the origin `backend`. Do not set the default to `false` with the filter `creationell_wp_theme_settings` for that: up to theme 0.7.0 `0` was reported as saved but not stored.
 - The reading time counts `blog_reading_wpm` words per minute (100 to 400, default 200): `wp creationell-theme settings set blog_reading_wpm 230 --user=<login>`. A post behind a password shows no reading time.
 - Trap: the filter [`creationell_wp_theme_entry_meta_html`](reference/hooks-templates.md#creationell_wp_theme_entry_meta_html) works in two directions. A callback that returns `"\n"` prints no meta line at all; one that returns `''` gives the template back its old meta line. Keep a non-empty value of an earlier callback unless you mean to replace it.
 - An own `single.php` keeps its own meta line inside `if ( ! creationell_wp_theme_entry_meta( $context ) )`, as the original does; otherwise both meta lines print. The other required calls are listed in [child-theme.md](child-theme.md#overrides).

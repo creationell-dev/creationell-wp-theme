@@ -2,12 +2,14 @@
 
 The query and display layer of the post blocks: the modules `post-lists`,
 `post-slider` and `related-posts` share it, and so will a product slider. The
-classes register no hooks; a module that is off leaves them unused. Namespace
-`Creationell\WpTheme\Posts`.
+classes register no hooks; only `Fetch_Select::register()` adds one, called by
+the modules `post-lists` and `post-slider` when they boot; a module that is off
+leaves them unused. Namespace `Creationell\WpTheme\Posts`.
 
 | Class | Purpose |
 |---|---|
 | `Query_Args` | Block attributes to `WP_Query` arguments: viewable post type, taxonomy of that type, term, post and parent IDs through `absint()` and `wpml_object_id`, order from a positive list, at most `post_lists_max_posts` posts (24 until the setting exists), only published posts, rows counted only for a paginated post list. Helpers for the value shapes of Blockstudio: `ids()`, `choice()`, `flag()`; `current_post()` names the post that holds a block (block context, then the loop post, in a REST render first the post of the Blockstudio block data). |
+| `Fetch_Select` | Wraps bare post IDs in `postIds` and `parentId` of the post blocks as Blockstudio options (`{"value": 198, "label": "198"}`) on `render_block_data`, before Blockstudio resolves the `fetch` selects; without it, IDs written into the markup by hand end as an empty selection. Options of the editor, empty values and other blocks stay as they are. |
 | `Related_Query` | Arguments for the posts related to a post: same type, a shared term of `category`, `post_tag` or both (OR), newest first, without the post; `null` without terms or for a type outside `related_posts_post_types`. |
 | `Display_Options` | The `show*` attributes and the heading level (2 to 6) as card options; `normalize()` repairs the options a card template receives, `card_classes()` runs the class filter. |
 | `Pagination` | One query variable per paginated list and request (`creationell-list-<n>-page`), the requested page (digits only), page links that keep the other GET parameters. |

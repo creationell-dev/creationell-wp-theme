@@ -101,6 +101,7 @@ require_once __DIR__ . '/modules/class-block-i18n.php';
 require_once __DIR__ . '/modules/class-module-gate.php';
 require_once __DIR__ . '/assets/class-vendor-scripts.php';
 require_once __DIR__ . '/posts/class-query-args.php';
+require_once __DIR__ . '/posts/class-fetch-select.php';
 require_once __DIR__ . '/posts/class-related-query.php';
 require_once __DIR__ . '/posts/class-display-options.php';
 require_once __DIR__ . '/posts/class-pagination.php';

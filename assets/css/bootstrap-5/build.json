@@ -1,6 +1,6 @@
 {
     "line": 5,
-    "fingerprint": "66935371ae38b21318d3bc61b848d0d4ffdbc2c3f24f3f252c975964a20253ef",
+    "fingerprint": "033753251901355f461e5a956a413d7178c2568d1fa955691176ad5d3be2171f",
     "versions": {
         "bootstrap": "5.3.8",
         "scssphp/scssphp": "2.1.0",

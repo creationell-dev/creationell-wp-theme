@@ -16,6 +16,7 @@ Check which plugins run with `wp plugin list` or `wp plugin is-active <plugin>`;
 ## Blockstudio
 
 - The block modules need the plugin Blockstudio, version 7.6 or newer: `header-footer`, `post-lists`, `post-slider` and `related-posts`; `related-posts` also needs the module `post-lists`. Without Blockstudio they stay off with the reason `missing_blockstudio`. The theme does not check the version: with an older Blockstudio they show as active but may not work.
+- In the markup of `post-list`, `post-accordion` and `post-slider`, `postIds` and `parentId` take options as the editor stores them, `[{"value":198,"label":"Title"}]`, or bare IDs such as `[198,202,197]`; the theme wraps bare IDs before Blockstudio renders the block. Prefer options: that is the shape the editor itself stores.
 - The module `consent` runs without Blockstudio; only its block for the cookie settings link is missing then.
 - The module `header-footer` moves header and footer into the Site Editor; the parts `parts/header.html` and `parts/footer.html` of the child theme replace those of the parent theme. More in the [README of the module](../modules/header-footer/README.md).
 - Blocks of your own belong in a project plugin, not in the child theme (rule `no-blocks`).

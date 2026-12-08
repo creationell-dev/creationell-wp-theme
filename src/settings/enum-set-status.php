@@ -16,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
  * Status of a Set_Result, in the order the setter checks.
  *
  * SAVED, REMOVED and UNCHANGED are successes: the value is in place. The others
- * refuse the write and leave the stored value alone.
+ * refuse the write and leave the stored value alone. INVALID also stands for a
+ * write the database did not take: the setter reads every written value back.
  *
  * Example:
  *

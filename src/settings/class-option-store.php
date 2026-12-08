@@ -187,19 +187,24 @@ final class Option_Store {
 	/**
 	 * Writes the value row and, unless told otherwise, the reference row; both without autoload.
 	 *
+	 * A missing row is created with add_option(): update_option() compares the
+	 * new value with get_option(), which is false for a missing option, and
+	 * leaves the option missing for the value false (a boolean switched off).
+	 *
 	 * @since 1.0.0
 	 *
 	 * @param Definition  $definition Definition.
 	 * @param mixed       $value      Clean value.
 	 * @param string|null $lang       Code of a secondary language; null for the default language.
 	 * @param bool        $reference  Whether to write the reference row; the module switches have none.
-	 * @return void
+	 * @return bool True when the value row exists after the write.
 	 */
-	public function write( Definition $definition, mixed $value, ?string $lang = null, bool $reference = true ): void {
-		update_option( self::value_name( $definition, $lang ), $value, false );
+	public function write( Definition $definition, mixed $value, ?string $lang = null, bool $reference = true ): bool {
+		self::put( self::value_name( $definition, $lang ), $value );
 		if ( $reference ) {
-			update_option( self::reference_name( $definition, $lang ), self::field_key( $definition->key ), false );
+			self::put( self::reference_name( $definition, $lang ), self::field_key( $definition->key ) );
 		}
+		return $this->has( $definition, $lang );
 	}
 
 	/**
@@ -216,6 +221,24 @@ final class Option_Store {
 		delete_option( self::value_name( $definition, $lang ) );
 		delete_option( self::reference_name( $definition, $lang ) );
 		return $existed;
+	}
+
+	/**
+	 * Creates an option without autoload or updates it.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $name  Option name.
+	 * @param mixed  $value Value.
+	 * @return void
+	 */
+	private static function put( string $name, mixed $value ): void {
+		$missing = new \stdClass();
+		if ( get_option( $name, $missing ) === $missing ) {
+			add_option( $name, $value, '', false );
+			return;
+		}
+		update_option( $name, $value, false );
 	}
 
 	/**

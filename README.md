@@ -1,6 +1,6 @@
 # creationell Theme
 
-**Version:** 0.7.0
+**Version:** 0.7.1
 
 **Requires at least:** 7.1
 
@@ -300,6 +300,37 @@ GPL-2.0-or-later, see `LICENSE`. Licenses of the included third-party code:
 `THIRD-PARTY-NOTICES`.
 
 ## Changelog
+
+### 0.7.1
+
+- Settings: a boolean whose default is `true` (for example
+  `blog_meta_reading_time`, `blog_meta_comments`, `blog_meta_author`,
+  `blog_back_link`) can be switched off again. Before, the theme reported
+  "saved" in WP-CLI, on the settings pages, in the import and in the
+  abilities, but WordPress did not create the row for `false` and the default
+  stayed in place.
+- Settings: every write is read back. A value the database did not take ends
+  as `invalid` with the message "The value could not be saved in the
+  database." instead of `saved`; WP-CLI ends with exit code 1.
+- Post blocks: `post-list`, `post-accordion` and `post-slider` show the
+  selected posts and the children of the parent page also when the block
+  markup holds bare IDs (`"postIds":[198,202,197]`, `"parentId":5`), as
+  markup written by hand, by an import or by an agent does. Blockstudio
+  dropped them, and the block showed the newest posts instead. The editor
+  keeps storing options (`{"value":198,"label":"Title"}`).
+
+#### Notes for the update
+
+- A project that set the default of such a boolean to `false` with the filter
+  `creationell_wp_theme_settings` only to switch it off can remove that and
+  set the value with `wp creationell-theme settings set <key> 0`.
+- Lists with bare IDs in their markup show the selected posts after the
+  update; check pages that relied on the newest posts being shown instead.
+
+#### New or changed texts
+
+- The value could not be saved in the database.
+- The value could not be removed from the database.
 
 ### 0.7.0
 

@@ -54,6 +54,15 @@ preview shows three posts (`example` in `block.json`). **Leave out the current
 post** means the post of a query loop around the block, else the post of the
 page; in the editor the edited post (`Query_Args::current_post()`).
 
+In the block markup the editor stores both fields as options,
+`"postIds":[{"value":198,"label":"Title"}]` and `"parentId":{"value":5,"label":"Title"}`.
+Markup written by hand, by an import or by an agent may hold bare IDs
+(`"postIds":[198,202,197]`, `"parentId":5`, also `"198,202"`): before the block
+renders, `Fetch_Select` wraps them as options, because Blockstudio resolves a
+`fetch` select on the server only in that shape and would drop them. The same
+holds for the post slider. Prefer options: that is the shape the editor
+itself stores.
+
 Only published posts show. With WPML each ID maps to the language of the
 request (`wpml_object_id`). Display fields switch the image, categories, date
 and author, excerpt, "Read more" and tags; the heading level of the titles

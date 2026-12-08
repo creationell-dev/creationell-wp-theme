@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T18:14:01+00:00\n"
+"POT-Creation-Date: 2026-12-08T11:00:43+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: creationell-wp-theme\n"
@@ -17,8 +17,8 @@ msgstr ""
 #: style.css
 #: inc/blocks/patterns.php:24
 #: modules/header-footer/inc/class-header-footer-module.php:64
-#: modules/post-lists/inc/class-post-lists-module.php:233
-#: modules/post-slider/inc/class-post-slider-module.php:222
+#: modules/post-lists/inc/class-post-lists-module.php:235
+#: modules/post-slider/inc/class-post-slider-module.php:224
 msgid "creationell Theme"
 msgstr ""
 
@@ -1595,7 +1595,7 @@ msgid "Upper limit for the number of posts of a post list, an accordion or a sli
 msgstr ""
 
 #: modules/post-slider/i18n-strings.php:20
-#: modules/post-slider/inc/class-post-slider-module.php:313
+#: modules/post-slider/inc/class-post-slider-module.php:315
 #: modules/post-slider/module.php:25
 #: src/modules/class-module-catalog.php:169
 msgid "Post slider"
@@ -1662,7 +1662,7 @@ msgid "Show dots"
 msgstr ""
 
 #. translators: %d: number of the post slider on the page, from 2.
-#: modules/post-slider/inc/class-post-slider-module.php:316
+#: modules/post-slider/inc/class-post-slider-module.php:318
 #, php-format
 msgid "Post slider %d"
 msgstr ""
@@ -3617,7 +3617,7 @@ msgstr ""
 
 #: src/consent/class-consent-services-store.php:138
 #: src/settings/acf/class-acf-adapter.php:625
-#: src/settings/class-setter.php:349
+#: src/settings/class-setter.php:351
 msgid "Choose one language; settings cannot be saved for all languages at once."
 msgstr ""
 
@@ -4230,40 +4230,48 @@ msgstr ""
 msgid "Enter text."
 msgstr ""
 
-#: src/settings/class-setter.php:333
+#: src/settings/class-setter.php:335
 msgid "This setting does not exist."
 msgstr ""
 
-#: src/settings/class-setter.php:337
+#: src/settings/class-setter.php:339
 msgid "Modules are switched on the modules page or with the module commands."
 msgstr ""
 
-#: src/settings/class-setter.php:340
+#: src/settings/class-setter.php:342
 msgid "You are not allowed to change this setting."
 msgstr ""
 
-#: src/settings/class-setter.php:343
+#: src/settings/class-setter.php:345
 msgid "The Bootstrap line cannot be switched in this theme version."
 msgstr ""
 
-#: src/settings/class-setter.php:346
+#: src/settings/class-setter.php:348
 msgid "This setting is locked by the child theme or a constant."
 msgstr ""
 
-#: src/settings/class-setter.php:353
+#: src/settings/class-setter.php:355
 msgid "This setting is the same in every language; change it in the default language."
 msgstr ""
 
-#: src/settings/class-setter.php:356
+#: src/settings/class-setter.php:358
 msgid "The language code is invalid."
 msgstr ""
 
-#: src/settings/class-setter.php:554
+#: src/settings/class-setter.php:386
+msgid "The value could not be removed from the database."
+msgstr ""
+
+#: src/settings/class-setter.php:401
+msgid "The value could not be saved in the database."
+msgstr ""
+
+#: src/settings/class-setter.php:579
 msgid "white or black text"
 msgstr ""
 
 #. translators: 1: foreground color name, 2: background color name, 3: contrast ratio, 4: minimum ratio.
-#: src/settings/class-setter.php:562
+#: src/settings/class-setter.php:587
 #, php-format
 msgid "%1$s on %2$s has a contrast of %3$s:1, at least %4$s:1 is needed."
 msgstr ""

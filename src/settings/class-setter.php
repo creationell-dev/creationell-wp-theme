@@ -22,7 +22,9 @@ defined( 'ABSPATH' ) || exit;
  * secondary language; sanitizer; contrast over all colors with the candidates
  * (colors with the rule "contrast"); comparison with the next lower layer
  * in that language: the same value deletes the rows ("removed", or "unchanged" without
- * rows), another one writes them ("saved"). A dry run checks and writes nothing.
+ * rows), another one writes them ("saved"). Every write is read back; a row the
+ * database did not take ends as "invalid" with a message, not as "saved". A dry
+ * run checks and writes nothing.
  * A reset takes the same path with the value of the next lower layer instead of
  * the sanitizer, so the contrast rules hold for resets in every channel too.
  *
@@ -380,6 +382,9 @@ final class Setter {
 			}
 			if ( ! $ctx->dry_run ) {
 				$this->store->delete( $definition, $secondary );
+				if ( $this->store->has( $definition, $secondary ) ) {
+					return new Set_Result( $key, Set_Status::INVALID, __( 'The value could not be removed from the database.', 'creationell-wp-theme' ), $data );
+				}
 				$this->remember( $key, $secondary, null, $ctx );
 			}
 			return new Set_Result( $key, Set_Status::REMOVED, '', $data );
@@ -392,10 +397,30 @@ final class Setter {
 			}
 		}
 		if ( ! $ctx->dry_run ) {
-			$this->store->write( $definition, $clean, $secondary );
+			if ( ! $this->stored( $definition, $clean, $secondary ) ) {
+				return new Set_Result( $key, Set_Status::INVALID, __( 'The value could not be saved in the database.', 'creationell-wp-theme' ), $data );
+			}
 			$this->remember( $key, $secondary, $clean, $ctx );
 		}
 		return new Set_Result( $key, Set_Status::SAVED, '', $data );
+	}
+
+	/**
+	 * Writes the rows and reads the value row back.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param Definition  $definition Definition.
+	 * @param mixed       $clean      Clean value.
+	 * @param string|null $secondary  Code of a secondary language; null for the default language.
+	 * @return bool True when the value row holds the clean value afterwards.
+	 */
+	private function stored( Definition $definition, mixed $clean, ?string $secondary ): bool {
+		if ( ! $this->store->write( $definition, $clean, $secondary ) ) {
+			return false;
+		}
+		$stored = $this->sanitizer->clean( $definition, $this->store->read( $definition, $secondary ) );
+		return $stored['valid'] && $stored['value'] === $clean;
 	}
 
 	/**

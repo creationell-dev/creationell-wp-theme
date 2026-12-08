@@ -1,6 +1,6 @@
 # creationell Theme: notes for coding agents
 
-Applies to theme version 0.7.0.
+Applies to theme version 0.7.1.
 
 ## Precedence
 
